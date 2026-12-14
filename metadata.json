@@ -1,0 +1,6 @@
+{
+  "name": "Elétrica Viçoso",
+  "description": "Gestão da oficina",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

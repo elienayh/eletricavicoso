@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ev-canvas: #f4f6f9;
+  --ev-surface: #ffffff;
+  --ev-border: #e2e8f0;
+  --ev-ink: #0f172a;
+  --ev-electric: #0284c7;
+  --ev-electric-dark: #1d4ed8;
+  --ev-energy: #f59e0b;
+}
+
+.dark {
+  --ev-canvas: #0b1120;
+  --ev-surface: #0f172a;
+  --ev-border: #1e293b;
+  --ev-ink: #f1f5f9;
+  --ev-electric: #0ea5e9;
+  --ev-electric-dark: #0284c7;
+  --ev-energy: #f59e0b;
+}
+
+@theme inline {
+  --color-ink: var(--ev-ink);
+  --color-paper: var(--ev-canvas);
+  --color-steel: var(--ev-border);
+  --color-petrol: var(--ev-electric);
+  --color-petrol-dark: var(--ev-electric-dark);
+  --color-amber: var(--ev-energy);
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+}
+
+body {
+  background: var(--ev-canvas);
+  color: var(--ev-ink);
+  font-family: var(--font-sans);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ev-electric);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ev-electric) 18%, transparent);
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ev-electric);
+  outline-offset: 2px;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 8mm 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

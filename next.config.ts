@@ -1,0 +1,9 @@
+import type { NextConfig } from 'next'
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js'
+
+export default function nextConfig(phase: string): NextConfig {
+  return {
+    output: 'standalone',
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+  }
+}
